@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/pictures/demo.gif" alt="Demo: switching the desktop on one monitor while the other stays put" width="800">
+  <img src="docs/pictures/demo.gif" alt="Demo: switching the desktop on one monitor while the other stays put" width="900">
 </p>
 
 ### ⬇ [Download DesktopSwitcher.exe](https://github.com/amogh12/Desktop-Switcher/releases/latest/download/DesktopSwitcher.exe)
