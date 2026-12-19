@@ -22,6 +22,10 @@
   <img src="docs/pictures/banner.png" alt="Desktop Switcher: each monitor keeps its own desktop">
 </p>
 
+<p align="center">
+  <img src="docs/pictures/demo.gif" alt="Demo: switching the desktop on one monitor while the other stays put" width="800">
+</p>
+
 ### ⬇ [Download DesktopSwitcher.exe](https://github.com/amogh12/Desktop-Switcher/releases/latest/download/DesktopSwitcher.exe)
 
 One file, no installer, nothing else to install. Double-click it and look for the icon in your system tray.
