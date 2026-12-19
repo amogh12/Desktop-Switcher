@@ -10,18 +10,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OWNER/REPO/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/OWNER/REPO?style=flat-square&color=2563EB"></a>
-  <a href="https://github.com/OWNER/REPO/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/OWNER/REPO/total?style=flat-square&color=2563EB"></a>
-  <a href="https://github.com/OWNER/REPO/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/ci.yml?style=flat-square&label=build"></a>
+  <a href="https://github.com/amogh12/Desktop-Switcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/amogh12/Desktop-Switcher?style=flat-square&color=2563EB"></a>
+  <a href="https://github.com/amogh12/Desktop-Switcher/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/amogh12/Desktop-Switcher/total?style=flat-square&color=2563EB"></a>
+  <a href="https://github.com/amogh12/Desktop-Switcher/actions/workflows/ci.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/amogh12/Desktop-Switcher/ci.yml?style=flat-square&label=build"></a>
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white">
   <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet&logoColor=white">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
 </p>
 
 <p align="center">
   <img src="docs/pictures/banner.png" alt="Desktop Switcher: each monitor keeps its own desktop">
 </p>
 
-### ⬇ [Download DesktopSwitcher.exe](https://github.com/OWNER/REPO/releases/latest/download/DesktopSwitcher.exe)
+### ⬇ [Download DesktopSwitcher.exe](https://github.com/amogh12/Desktop-Switcher/releases/latest/download/DesktopSwitcher.exe)
 
 One file, no installer, nothing else to install. Double-click it and look for the icon in your system tray.
 
@@ -66,7 +67,7 @@ If `Win+Alt+...` is already taken on first run, the app falls back to `Win+Ctrl+
 
 ## Install
 
-1. Download **[DesktopSwitcher.exe](https://github.com/OWNER/REPO/releases/latest/download/DesktopSwitcher.exe)** from the [latest release](https://github.com/OWNER/REPO/releases/latest).
+1. Download **[DesktopSwitcher.exe](https://github.com/amogh12/Desktop-Switcher/releases/latest/download/DesktopSwitcher.exe)** from the [latest release](https://github.com/amogh12/Desktop-Switcher/releases/latest).
 2. Put it anywhere you like (for example `C:\Tools\`) and double-click it.
 3. Find the icon in the system tray (the `^` overflow area by the clock). Click it to open Settings.
 4. Tick **Start Desktop Switcher when Windows starts** if you want it always running.
@@ -133,8 +134,8 @@ Details:
 Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (`winget install Microsoft.DotNet.SDK.8`).
 
 ```bat
-git clone https://github.com/OWNER/REPO.git
-cd REPO
+git clone https://github.com/amogh12/Desktop-Switcher.git
+cd Desktop-Switcher
 build.bat
 ```
 
@@ -164,14 +165,14 @@ build.bat           build + launch helper
 
 ## Releases and versions
 
-Versions follow [Semantic Versioning](https://semver.org/) and are listed in [CHANGELOG.md](CHANGELOG.md). Pushing a tag such as `v1.0.0` runs the **Release** workflow, which builds `DesktopSwitcher.exe` and publishes it on the [Releases](https://github.com/OWNER/REPO/releases) page. The version is shown in the Settings window and in the exe's file properties.
+Versions follow [Semantic Versioning](https://semver.org/) and are listed in [CHANGELOG.md](CHANGELOG.md). Pushing a tag such as `v1.0.0` runs the **Release** workflow, which builds `DesktopSwitcher.exe` and publishes it on the [Releases](https://github.com/amogh12/Desktop-Switcher/releases) page. The version is shown in the Settings window and in the exe's file properties.
 
 ## Troubleshooting
 
 - **No tray icon:** check the `^` overflow area. Only one copy runs at a time; a second launch just opens Settings in the first.
 - **A shortcut does nothing:** another app may own it. Open Settings and pick a different combo, or check the log.
 - **Windows are missing after a crash or force-kill:** start Desktop Switcher again (it reveals them), or use tray > Restore all hidden windows.
-- **Anything else:** tray menu > **Open log file**, then [open an issue](https://github.com/OWNER/REPO/issues).
+- **Anything else:** tray menu > **Open log file**, then [open an issue](https://github.com/amogh12/Desktop-Switcher/issues).
 
 ## Contributing
 
@@ -179,4 +180,4 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Id
 
 ## License
 
-No license has been chosen yet. Add a `LICENSE` file (for example MIT) before publishing, then add a license badge here.
+[MIT](LICENSE) © 2026 Amogh
