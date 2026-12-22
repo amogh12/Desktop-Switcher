@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-21
 
 ### Added
 - **Overview** (`Win+Alt+O`): every desktop on every monitor with its windows. Search, click to go there, rename desktops.
