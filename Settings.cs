@@ -4,7 +4,7 @@ using Microsoft.Win32;
 
 namespace DesktopSwitcher;
 
-enum Act { SwitchLeft = 1, SwitchRight = 2, MoveLeft = 3, MoveRight = 4, Pin = 5 }
+enum Act { SwitchLeft = 1, SwitchRight = 2, MoveLeft = 3, MoveRight = 4, Pin = 5, Overview = 6 }
 
 class HotkeySpec
 {
@@ -24,6 +24,7 @@ static class Hk
         Act.MoveLeft => "Move window to previous desktop",
         Act.MoveRight => "Move window to next desktop",
         Act.Pin => "Pin / unpin window on all desktops",
+        Act.Overview => "Open the overview",
         _ => a.ToString()
     };
 
@@ -33,6 +34,7 @@ static class Hk
         Act.SwitchRight => new() { Mods = mods, Vk = (uint)Keys.Right },
         Act.MoveLeft => new() { Mods = mods | SHIFT, Vk = (uint)Keys.Left },
         Act.MoveRight => new() { Mods = mods | SHIFT, Vk = (uint)Keys.Right },
+        Act.Overview => new() { Mods = mods, Vk = (uint)Keys.O },
         _ => new() { Mods = mods, Vk = (uint)Keys.P },
     };
 
@@ -73,6 +75,27 @@ static class Hk
         return "Pick Right Ctrl, Right Shift, Right Alt, an F-key, Scroll Lock, Pause, Print Screen or Insert (letters would trigger while typing).";
     }
 
+    // True if the combo is one of the "go straight to desktop N" keys (with or without Shift).
+    public static bool IsNumberKey(HotkeySpec h, uint numberMods) =>
+        numberMods != 0 && h.Vk >= 0x31 && h.Vk <= 0x39 && (h.Mods == numberMods || h.Mods == (numberMods | SHIFT));
+
+    // On many European layouts AltGr (= Ctrl+Alt) plus a number types a character such as @. Those must stay usable.
+    public static bool AltGrUsesNumbers()
+    {
+        var layouts = new IntPtr[32];
+        int n = Native.GetKeyboardLayoutList(layouts.Length, layouts);
+        for (int i = 0; i < n; i++)
+            for (int c = 0x21; c <= 0x180; c++)
+            {
+                char ch = c == 0x180 ? '\u20AC' : (char)c;
+                short r = Native.VkKeyScanEx(ch, layouts[i]);
+                if (r == -1) continue;
+                int vk = r & 0xFF, state = (r >> 8) & 0xFF;
+                if ((state & 6) == 6 && vk >= 0x31 && vk <= 0x39) return true;
+            }
+        return false;
+    }
+
     // Returns a reason if the combo must not be used, otherwise null.
     public static string? Reserved(HotkeySpec h)
     {
@@ -100,34 +123,60 @@ static class Paths
 
 class Settings
 {
-    public bool OverrideNative { get; set; } = true;
+    public const int MinCount = 2, MaxCount = 9, DefaultCount = 3, MaxNameLength = 24;   // 9 = one per number key
+    const int CurrentSchema = 2;
+
+    public int Schema { get; set; }                    // 0 = written by version 1.0
     public int IndicatorMode { get; set; } = 0;        // 0 = always show number, 1 = flash on double-tap, 2 = off
     public int DoubleTapVk { get; set; } = 0xA3;       // right Ctrl
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public bool? Badges { get; set; }   // legacy
-    public int MaxDesktops { get; set; } = 9;
+    public int MaxDesktops { get; set; } = DefaultCount;
+    public bool WrapAround { get; set; } = true;       // last desktop -> first, first -> last
+    public bool RememberLayouts { get; set; } = true;  // bring windows back when a monitor returns
+    public int UpdateMode { get; set; } = UpdateManager.Tell;   // 0 = tell me, 1 = automatic, 2 = off
+    public DateTime? LastUpdateCheck { get; set; }
+    public DateTime? UpdateSnoozedUntil { get; set; }
+    public uint? NumberMods { get; set; }              // keys held with 1-9; 0 = off, null = not chosen yet
+    public Dictionary<string, string>? Names { get; set; }   // "monitor|desktop" -> custom name
     public Dictionary<string, HotkeySpec>? Hotkeys { get; set; }
+
+    static Settings Fresh() => new() { Schema = CurrentSchema };
 
     public static Settings Load()
     {
         try
         {
-            var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(Paths.Settings)) ?? new Settings();
+            var s = JsonSerializer.Deserialize<Settings>(File.ReadAllText(Paths.Settings)) ?? Fresh();
             s.Sanitize();
             return s;
         }
-        catch (FileNotFoundException) { return new Settings(); }
-        catch (DirectoryNotFoundException) { return new Settings(); }
+        catch (FileNotFoundException) { return Fresh(); }
+        catch (DirectoryNotFoundException) { return Fresh(); }
         catch (Exception ex)
         {
             Log.Error("Reading settings.json (using defaults)", ex);
-            return new Settings();
+            return Fresh();
         }
     }
 
     // Repairs hand-edited or corrupt values so the app always starts in a usable state.
     void Sanitize()
     {
-        MaxDesktops = Math.Clamp(MaxDesktops, 2, 9);
+        if (Schema < 2)
+        {
+            if (MaxDesktops == 9) MaxDesktops = DefaultCount;   // 9 was the old default, not a choice
+            if (Hotkeys != null && !Hotkeys.ContainsKey(nameof(Act.Overview)))
+            {
+                uint mods = Hotkeys.TryGetValue(nameof(Act.SwitchRight), out var right) && right != null ? right.Mods & ~Hk.SHIFT : Hk.WIN | Hk.ALT;
+                var o = Hk.Default(Act.Overview, mods);
+                if (Hk.Reserved(o) != null) o = Hk.Default(Act.Overview, Hk.WIN | Hk.ALT);
+                if (!Hotkeys.Values.Any(h => h != null && h.Mods == o.Mods && h.Vk == o.Vk)) Hotkeys[nameof(Act.Overview)] = o;
+            }
+            Schema = CurrentSchema;
+        }
+        MaxDesktops = Math.Clamp(MaxDesktops, MinCount, MaxCount);
+        UpdateMode = Math.Clamp(UpdateMode, UpdateManager.Tell, UpdateManager.Off);
+        if (NumberMods is uint nm && nm != 0 && nm != (Hk.CTRL | Hk.ALT) && nm != (Hk.WIN | Hk.CTRL | Hk.ALT)) NumberMods = null;
         if (Badges == false) IndicatorMode = 2;   // migrate the old on/off setting
         Badges = null;
         IndicatorMode = Math.Clamp(IndicatorMode, 0, 2);

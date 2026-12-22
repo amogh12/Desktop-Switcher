@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DesktopSwitcher</AssemblyName>
     <ApplicationIcon>icon.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>Desktop Switcher</Product>
     <Description>Per-monitor virtual desktops for Windows 11</Description>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>

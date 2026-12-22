@@ -50,12 +50,14 @@ Windows virtual desktops are global: when you switch desktops, **every monitor s
 
 | | |
 |---|---|
-| **Independent desktops per monitor**<br>2-9 desktops on each screen. | **Mouse-aware switching**<br>The hotkey switches only the monitor under your mouse. |
-| **Move windows**<br>Send the active window to the previous or next desktop of its monitor. | **Pin windows**<br>Keep a window visible on every desktop. |
-| **Native shortcut override**<br>Optionally make `Win+Ctrl+Left/Right` switch just one monitor. | **Desktop indicator**<br>Always-on number, a big flash when you double-tap a key, or off. |
+| **Independent desktops per monitor**<br>3 desktops on each screen to start with, up to 9. | **Mouse-aware switching**<br>The hotkey switches only the monitor under your mouse. |
+| **Overview**<br>See every desktop and its windows, search them, jump to one, rename desktops. | **Go straight there**<br>`Ctrl+Alt+1` to `9` opens a desktop directly. |
+| **Move windows**<br>Send the active window to the previous, next or a numbered desktop of its monitor. | **Pin windows**<br>Keep a window visible on every desktop. |
+| **Wrap-around**<br>Next from the last desktop goes to the first. | **Desktop indicator**<br>Always-on number, a big flash when you double-tap a key, or off. |
 | **Settings window**<br>Click the tray icon. Everything saves automatically. | **Conflict detection**<br>Reserved, duplicate and already-taken shortcuts are caught with a clear message. |
-| **Safe by design**<br>Exit restores every window; a crash is recovered on the next start. | **Handles monitor changes**<br>Plug or unplug a screen and all windows are restored. |
-| **Start with Windows**<br>One checkbox. | **Private**<br>No network, no telemetry. See [PRIVACY.md](PRIVACY.md). |
+| **Safe by design**<br>Exit restores every window; a crash is recovered on the next start. | **Handles monitor changes**<br>Unplug or dock, and windows go back to their monitor and desktop when it returns. |
+| **Updates**<br>Tells you about new versions and installs them with one click, or automatically. | **Start with Windows**<br>One switch. |
+| **Light and dark**<br>Follows the Windows app theme. | **Private**<br>No telemetry. Goes online only to check GitHub for updates, which you can turn off. See [PRIVACY.md](PRIVACY.md). |
 
 ## Default shortcuts
 
@@ -63,18 +65,20 @@ Windows virtual desktops are global: when you switch desktops, **every monitor s
 |---|---|
 | `Win+Alt+Left` / `Win+Alt+Right` | Switch to the previous / next desktop on the monitor under the mouse |
 | `Win+Alt+Shift+Left` / `Win+Alt+Shift+Right` | Move the active window to the previous / next desktop |
+| `Win+Alt+O` | Open the overview |
+| `Ctrl+Alt+1` ... `9` | Go straight to that desktop on the monitor under the mouse |
+| `Ctrl+Alt+Shift+1` ... `9` | Send the active window to that desktop |
 | `Win+Alt+P` | Pin / unpin the active window on all desktops |
-| `Win+Ctrl+Left` / `Win+Ctrl+Right` | Same as switching, replacing Windows' native both-monitor switch (toggle in Settings) |
 | Double-tap `Right Ctrl` | Flash the current desktop number (when the indicator is set to "flash") |
 
-If `Win+Alt+...` is already taken on first run, the app falls back to `Win+Ctrl+Alt+...` and tells you which one is active. Every shortcut except the `Win+Ctrl` override can be changed in Settings.
+If `Win+Alt+...` is already taken on first run, the app falls back to `Win+Ctrl+Alt+...` and tells you which one is active. The number shortcuts switch to `Win+Ctrl+Alt+number` if `Ctrl+Alt` is taken, or if your keyboard layout types characters with AltGr and a number. All shortcuts can be changed in Settings.
 
 ## Install
 
 1. Download **[DesktopSwitcher.exe](https://github.com/amogh12/Desktop-Switcher/releases/latest/download/DesktopSwitcher.exe)** from the [latest release](https://github.com/amogh12/Desktop-Switcher/releases/latest).
 2. Put it anywhere you like (for example `C:\Tools\`) and double-click it.
 3. Find the icon in the system tray (the `^` overflow area by the clock). Click it to open Settings.
-4. Tick **Start Desktop Switcher when Windows starts** if you want it always running.
+4. Turn on **General > Start with Windows** if you want it always running.
 
 > **Windows SmartScreen:** the exe is not code-signed yet, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. You can verify the download with the `.sha256` file on the release page, or [build it yourself](#build-from-source).
 
@@ -84,18 +88,25 @@ If `Win+Alt+...` is already taken on first run, the app falls back to `Win+Ctrl+
 
 1. Put your mouse on a monitor and press `Win+Alt+Right`. Only that monitor's windows hide, and the windows saved on desktop 2 appear.
 2. Press `Win+Alt+Left` to go back.
-3. **Click the tray icon** (or launch the exe again) for Settings. Right-click for: Settings, Open log file, Restore all hidden windows, Exit.
+3. Press `Win+Alt+O` for the overview. Type to find a window and press `Enter` to go to it. `F2` or the pencil renames a desktop.
+4. **Click the tray icon** (or launch the exe again) for Settings. Right-click for: Settings, Overview, Open log file, Restore all hidden windows, Exit. An update item appears there when a new version is available.
 
 ## Settings
 
-| Setting | What it does |
-|---|---|
-| Start Desktop Switcher when Windows starts | Adds or removes a per-user startup entry |
-| Make Win+Ctrl+Left/Right switch only the monitor under the mouse | Intercepts the native shortcut |
-| Desktop indicator | Always show / Flash on double-tap / Off |
-| Double-tap key | The key used for the flash |
-| Desktops per monitor | 2-9 |
-| Shortcuts | Click a box and press the combination. `Backspace` clears it. **Reset** per row, or **Restore default shortcuts** |
+| Page | Setting | What it does |
+|---|---|---|
+| Desktops | Desktops on each monitor | 2-9, starting at 3. Windows on a removed desktop move to the last one left |
+| | Go around at the ends | The last desktop leads to the first, and the other way round |
+| | Remember desktops when monitors change | Puts windows back when a monitor returns |
+| Shortcuts | Shortcuts | Click a box and press the combination. `Backspace` clears it, `Esc` cancels |
+| | Go straight to a desktop | `Ctrl+Alt+number`, `Win+Ctrl+Alt+number` or off. Add `Shift` to send the active window |
+| General | Start with Windows | Adds or removes a per-user startup entry |
+| | Updates | Tell me (default) / Automatic (installs at the next start) / Off |
+| | Desktop number on screen | Always show / Flash on double-tap / Off |
+| | Double-tap key | The key used for the flash |
+| About | Updates | **Check now**, and **Update now** when there is a new version |
+| | Missing a window? | Shows every hidden window and puts all monitors on desktop 1 |
+| | Something not working? | Opens the log |
 
 **Shortcut checks**
 
@@ -117,19 +128,22 @@ Windows has no supported API to switch virtual desktops, let alone per monitor, 
 Details:
 
 - Global hotkeys use `RegisterHotKey`.
-- A low-level keyboard hook (`WH_KEYBOARD_LL`) is used **only when needed**: the `Win+Ctrl` override, double-tap detection, or while recording a shortcut. It reads key codes only. See [PRIVACY.md](PRIVACY.md).
+- A low-level keyboard hook (`WH_KEYBOARD_LL`) is used **only when needed**: double-tap detection, or while recording a shortcut. It reads key codes only. See [PRIVACY.md](PRIVACY.md).
 - Hidden-window state is saved to `%AppData%\DesktopSwitcher\state.json` for crash recovery. Handles are checked against the process id and window class before being revealed.
 - Windows that reappear on their own (for example a hidden browser opening a link) join the current desktop.
 
 **Files** in `%AppData%\DesktopSwitcher\`: `settings.json` (settings, invalid values are repaired on start), `state.json` (temporary, deleted on clean exit), `log.txt` (diagnostics, capped at 512 KB).
 
+**Updates.** The app reads the latest release from GitHub, downloads the exe next to itself and checks its SHA-256 and version. The downloaded copy then waits for the app to exit, takes its place and starts it. If the folder is not writable (for example `Program Files`), it opens the download page instead. Version 1.0.0 has no updater, so it has to be replaced by hand once.
+
 ## Limitations
 
 - **Emulated, not native.** No slide animations and no per-desktop view in Task View. Alt+Tab and the taskbar show only currently visible windows.
-- **Independent of Windows' own desktops.** The built-in desktops keep working separately.
+- **Independent of Windows' own desktops.** The built-in desktops and their `Win+Ctrl+Left/Right` shortcut keep working separately, and still switch all monitors.
 - **Touchpad swipe gestures are not intercepted.** Windows handles them itself and switches all monitors. Use the hotkeys instead.
 - **Administrator windows can't be hidden** unless Desktop Switcher also runs as administrator (a Windows restriction). You get a notice when that happens.
-- **Plugging or unplugging a monitor resets** all desktops and reveals every window.
+- **Layout memory lasts while the app is running.** After a restart of the app or the PC, everything starts on desktop 1.
+- **The overview shows icons and titles, not live previews.** Windows does not draw hidden windows.
 - **After a crash, windows are revealed but the desktop layout is not restored.** This is deliberate: window handles are not reliable after a crash.
 - Mixed-DPI multi-monitor setups are not specifically tested.
 
@@ -155,6 +169,10 @@ dotnet publish -c Release -o dist
 ```
 Program.cs          entry point, single-instance handling
 Switcher.cs         tray icon, hotkeys, keyboard hook, desktop logic, indicators
+Overview.cs         overview window: all desktops, search, renaming
+Updater.cs          update check, download and installation
+Theme.cs            light and dark colors
+Monitors.cs         identifies monitors so they are recognised after replugging
 SettingsForm.cs     settings window and shortcut / key capture controls
 Settings.cs         settings model, validation, default shortcuts, autostart
 Native.cs           Win32 P/Invoke declarations
@@ -175,7 +193,8 @@ Versions follow [Semantic Versioning](https://semver.org/) and are listed in [CH
 
 - **No tray icon:** check the `^` overflow area. Only one copy runs at a time; a second launch just opens Settings in the first.
 - **A shortcut does nothing:** another app may own it. Open Settings and pick a different combo, or check the log.
-- **Windows are missing after a crash or force-kill:** start Desktop Switcher again (it reveals them), or use tray > Restore all hidden windows.
+- **Windows are missing after a crash or force-kill:** start Desktop Switcher again (it reveals them), or use **Settings > About > Show all windows**.
+- **An update fails:** your current version keeps working. Download the new exe from the [latest release](https://github.com/amogh12/Desktop-Switcher/releases/latest), exit the app and replace the old file.
 - **Anything else:** tray menu > **Open log file**, then [open an issue](https://github.com/amogh12/Desktop-Switcher/issues).
 
 ## Contributing
